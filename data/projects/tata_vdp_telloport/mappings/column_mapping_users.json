@@ -1,0 +1,53 @@
+{
+  "_metadata": {
+    "description": "Column mapping: VDP Gebruikers → Tello_In_Users",
+    "pipeline": "users",
+    "editable_by": "S4M",
+    "last_updated": "2025-11-23"
+  },
+  "source_to_target": {
+    "Voornaam": "first_name",
+    "Achternaam": "last_name",
+    "Badge code": "user_badge",
+    "Gebruikersgroepen": "user_groups",
+    "Gebruikersnaam": "user_identifier",
+    "E-mailadres": "user_email",
+    "Telefoon": "user_phone",
+    "Functie": "user_role",
+    "Primaire gebruikersgroep": "user_department"
+  },
+  "target_columns": [
+    "user_identifier",
+    "user_badge",
+    "user_name",
+    "user_email",
+    "user_phone",
+    "user_role",
+    "user_department",
+    "user_groups"
+  ],
+  "required_columns": [
+    "user_badge"
+  ],
+  "transformations": {
+    "user_name": {
+      "type": "combine_fields",
+      "fields": ["first_name", "last_name"],
+      "separator": " ",
+      "description": "Combine first name and last name with space"
+    },
+    "user_badge": {
+      "type": "trim_and_uppercase",
+      "description": "Remove whitespace and convert to uppercase for consistency"
+    },
+    "user_active": {
+      "type": "boolean_mapping",
+      "values": {
+        "Ja": true,
+        "Nee": false,
+        "Yes": true,
+        "No": false
+      }
+    }
+  }
+}

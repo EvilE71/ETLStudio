@@ -1,0 +1,24 @@
+{
+  "mapping_type": "status_mapping",
+  "description": "Equipment status mappings (VDP Dutch → TelloPort English)",
+  "source": "Extracted from TATA_Products_Equipments (3).xlsx - Status Mapping",
+  "last_updated": "2025-11-23T17:03:33.703730",
+  "total_mappings": 14,
+  "editable": true,
+  "mappings": {
+    "New": "equipment_created",
+    "In onderhoud": "equipment_maintained",
+    "In Use": "equipment_in_use",
+    "Onderhoud nodig": "equipment_maintenance",
+    "Available": "equipment_available",
+    "Lost": "equipment_lost",
+    "In Use /Calibration required": "equipment_certification",
+    "Inactief": "equipment_unavailable",
+    "Afgeschreven": "equipment_broken",
+    "Onderhoud nodig single gas": "equipment_unavailable",
+    "Defect": "equipment_maintenance",
+    "Opladen": "equipment_charging",
+    "Lost/Broken Check": "equipment_maintenance",
+    "In use/keuring nodig gereedschappen": "equipment_maintenance"
+  }
+}

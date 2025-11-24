@@ -1,0 +1,62 @@
+{
+  "_metadata": {
+    "description": "Column mapping: VDP Catalogus → Tello_In_Products",
+    "pipeline": "products",
+    "editable_by": "S4M",
+    "last_updated": "2025-11-23"
+  },
+  "source_to_target": {
+    "Productnummer klant": "product_sku",
+    "EAN": "product_ean",
+    "Naam": "product_name",
+    "Omschrijving": "product_description",
+    "Productgroep": "product_group_name",
+    "Type": "product_type",
+    "Certificaat": "certificate_code",
+    "Vragenlijst": "consume_questionnaire_name"
+  },
+  "target_columns": [
+    "product_ean",
+    "product_sku",
+    "product_type",
+    "product_name",
+    "product_name_en",
+    "product_name_nl",
+    "product_name_fr",
+    "product_name_de",
+    "product_description",
+    "product_description_en",
+    "product_description_nl",
+    "product_description_fr",
+    "product_description_de",
+    "product_attribute_name",
+    "product_attribute_value",
+    "product_category_name",
+    "product_category_type",
+    "product_group_name",
+    "consume_questionnaire_name",
+    "return_questionnaire_name",
+    "certificate_code"
+  ],
+  "required_columns": [
+    "product_ean",
+    "product_sku",
+    "product_type"
+  ],
+  "multi_language_fields": {
+    "base_fields": ["product_name", "product_description", "product_group_name", "consume_questionnaire_name", "return_questionnaire_name"],
+    "languages": ["nl", "en", "fr", "de"],
+    "default_language": "nl"
+  },
+  "transformations": {
+    "product_ean": {
+      "type": "trim",
+      "description": "Remove whitespace from EAN codes"
+    },
+    "product_type": {
+      "type": "mapping",
+      "mapping_file": "product_type_mapping.json",
+      "description": "Map VDP product types to TelloPort types"
+    }
+  }
+}

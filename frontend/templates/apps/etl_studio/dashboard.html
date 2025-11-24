@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+
+{% block title %}ETL Studio - Dashboard{% endblock %}
+
+{% block content %}
+<div class="app-header">
+    <div class="breadcrumb">
+        <a href="/">← Back to Apps</a>
+        <span>/</span>
+        <span>ETL Studio</span>
+    </div>
+    <h1>⚡ ETL Studio</h1>
+    <p>Data Pipeline & Transformation Platform</p>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Projects Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📁 Your Projects</h3>
+            <button class="btn btn-primary btn-sm">+ New Project</button>
+        </div>
+        <div class="card-body">
+            <div class="project-list">
+                <div class="project-item" onclick="window.location.href='#'">
+                    <div class="project-icon">🎯</div>
+                    <div class="project-info">
+                        <h4>TaTa Steel - VDP to TelloPort</h4>
+                        <p>Migration project • 13,313 users • 7,296 equipment</p>
+                    </div>
+                    <div class="project-status">
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Upload Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📤 Quick Upload</h3>
+        </div>
+        <div class="card-body">
+            <div class="upload-zone" id="dropZone">
+                <div class="upload-icon">📁</div>
+                <p class="upload-text">Drag & drop Excel/CSV files here</p>
+                <p class="upload-subtext">or click to browse</p>
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+            </div>
+            <div id="uploadProgress" style="display: none; margin-top: 16px;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Uploading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📊 Recent Activity</h3>
+        </div>
+        <div class="card-body">
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon">✅</div>
+                    <div class="activity-info">
+                        <p><strong>Users pipeline completed</strong></p>
+                        <p class="activity-time">13,313 records processed • 2 hours ago</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">📁</div>
+                    <div class="activity-info">
+                        <p><strong>Gebruikers.xlsx uploaded</strong></p>
+                        <p class="activity-time">TaTa project • Today at 14:32</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">⚙️</div>
+                    <div class="activity-info">
+                        <p><strong>Column mapping updated</strong></p>
+                        <p class="activity-time">Users mapping • Yesterday</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📈 Statistics</h3>
+        </div>
+        <div class="card-body">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">13,313</div>
+                    <div class="stat-label">Total Records</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Active Pipelines</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">127</div>
+                    <div class="stat-label">Issues Found</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">99.2%</div>
+                    <div class="stat-label">Data Quality</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.app-header {
+    margin-bottom: 32px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.breadcrumb a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--color-background);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.project-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.project-icon {
+    font-size: 32px;
+}
+
+.project-info {
+    flex: 1;
+}
+
+.project-info h4 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+}
+
+.project-info p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.upload-zone {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-zone:hover {
+    border-color: var(--color-primary);
+    background: var(--color-background);
+}
+
+.upload-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.upload-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.upload-subtext {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.activity-icon {
+    font-size: 24px;
+}
+
+.activity-info p {
+    margin: 0;
+}
+
+.activity-time {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--color-background);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--color-primary);
+    width: 0%;
+    transition: width 0.3s;
+}
+</style>
+
+<script>
+// File upload handling
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const uploadProgress = document.getElementById('uploadProgress');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+
+dropZone.addEventListener('click', () => fileInput.click());
+
+dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = 'var(--color-primary)';
+});
+
+dropZone.addEventListener('dragleave', () => {
+    dropZone.style.borderColor = 'var(--border-color)';
+});
+
+dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = 'var(--border-color)';
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        uploadFile(files[0]);
+    }
+});
+
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) {
+        uploadFile(e.target.files[0]);
+    }
+});
+
+async function uploadFile(file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('project', 'default');
+
+    uploadProgress.style.display = 'block';
+    progressText.textContent = 'Uploading...';
+    progressFill.style.width = '30%';
+
+    try {
+        const response = await fetch('/api/upload', {
+            method: 'POST',
+            body: formData
+        });
+
+        progressFill.style.width = '70%';
+        progressText.textContent = 'Processing...';
+
+        const result = await response.json();
+        
+        progressFill.style.width = '100%';
+        progressText.textContent = 'Complete!';
+
+        setTimeout(() => {
+            uploadProgress.style.display = 'none';
+            progressFill.style.width = '0%';
+            alert(`File uploaded successfully!\n\nSheets: ${Object.keys(result.sheets || {}).length}\nRows: ${result.total_rows || 0}`);
+        }, 1000);
+
+    } catch (error) {
+        progressText.textContent = 'Upload failed';
+        progressFill.style.width = '0%';
+        alert('Upload failed: ' + error.message);
+    }
+}
+</script>
+{% endblock %}

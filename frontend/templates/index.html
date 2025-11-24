@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ETL Studio{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>📊 ETL Studio Dashboard</h1>
+        <p>Upload, transform en beheer je data met gemak</p>
+    </div>
+    
+    <!-- Upload Section -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📤 Upload Data</h3>
+        </div>
+        <div class="upload-section">
+            <div class="form-group">
+                <label class="form-label">Project Naam</label>
+                <input type="text" id="project-name" class="form-input" placeholder="bijv. tata_vdp_telloport" value="tata_vdp_telloport">
+            </div>
+            
+            <div class="upload-zone" id="upload-zone">
+                <div class="upload-icon">📁</div>
+                <p>Sleep Excel/CSV bestand hier of klik om te uploaden</p>
+                <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display:none">
+                <button class="btn btn-primary mt-1" onclick="document.getElementById('file-input').click()">
+                    Bestand Kiezen
+                </button>
+            </div>
+            
+            <div id="upload-progress" style="display:none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p id="progress-text">Uploading...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Projects List -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📂 Projects</h3>
+            <button class="btn btn-outline" onclick="loadProjects()">🔄 Refresh</button>
+        </div>
+        <div id="projects-list">
+            <p class="text-center">Aan het laden...</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.dashboard-header {
+    margin-bottom: var(--spacing-lg);
+}
+
+.upload-zone {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-zone:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--color-surface);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.project-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.project-stats {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text-secondary);
+}
+</style>
+
+<script>
+// File upload
+document.getElementById('file-input').addEventListener('change', uploadFile);
+
+// Drag & drop
+const uploadZone = document.getElementById('upload-zone');
+uploadZone.addEventListener('click', () => document.getElementById('file-input').click());
+uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.style.borderColor = 'var(--color-primary)';
+});
+uploadZone.addEventListener('dragleave', () => {
+    uploadZone.style.borderColor = 'var(--border-color)';
+});
+uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.style.borderColor = 'var(--border-color)';
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        handleFile(files[0]);
+    }
+});
+
+async function uploadFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    await handleFile(file);
+}
+
+async function handleFile(file) {
+    const projectName = document.getElementById('project-name').value || 'default';
+    const progressDiv = document.getElementById('upload-progress');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    
+    // Show progress
+    progressDiv.style.display = 'block';
+    progressFill.style.width = '20%';
+    progressText.textContent = `Uploading ${file.name}...`;
+    
+    // Upload file
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('project', projectName);
+    
+    try {
+        progressFill.style.width = '50%';
+        progressText.textContent = 'Analyzing schema...';
+        
+        const response = await fetch('/api/upload', {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (!response.ok) throw new Error('Upload failed');
+        
+        const result = await response.json();
+        
+        progressFill.style.width = '100%';
+        progressText.textContent = 'Complete!';
+        
+        showToast(`✅ ${file.name} uploaded: ${result.analysis.row_count} rows`, 'success');
+        
+        // Hide progress after 1 sec
+        setTimeout(() => {
+            progressDiv.style.display = 'none';
+            progressFill.style.width = '0%';
+            loadProjects();
+        }, 1000);
+        
+    } catch (error) {
+        showToast('Upload failed: ' + error.message, 'error');
+        progressDiv.style.display = 'none';
+    }
+}
+
+// Load projects
+async function loadProjects() {
+    const container = document.getElementById('projects-list');
+    container.innerHTML = '<p class="text-center">Aan het laden...</p>';
+    
+    try {
+        const projects = await apiCall('/api/projects');
+        
+        if (projects.length === 0) {
+            container.innerHTML = '<p class="text-center">Nog geen projects. Upload je eerste bestand!</p>';
+            return;
+        }
+        
+        container.innerHTML = projects.map(project => `
+            <div class="project-card" onclick="viewProject('${project.name}')">
+                <h4>📁 ${project.name}</h4>
+                <div class="project-stats">
+                    <span class="stat">🗃️ ${project.table_count} tables</span>
+                </div>
+            </div>
+        `).join('');
+        
+    } catch (error) {
+        container.innerHTML = '<p class="text-center">Error loading projects</p>';
+    }
+}
+
+function viewProject(projectName) {
+    // TODO: Navigate to project detail page
+    showToast(`Opening project: ${projectName}`, 'info');
+}
+
+// Load projects on page load
+loadProjects();
+</script>
+{% endblock %}

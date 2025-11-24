@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Settings - MyPersonalDeveloper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: {{ theme.colors.primary }};
+            --secondary: {{ theme.colors.secondary }};
+            --success: {{ theme.colors.success }};
+            --warning: {{ theme.colors.warning }};
+            --danger: {{ theme.colors.danger }};
+            --background: {{ theme.colors.background }};
+            --surface: {{ theme.colors.surface }};
+            --text: {{ theme.colors.text }};
+            --text-secondary: {{ theme.colors.text_secondary }};
+            --spacing: {{ theme.spacing.unit }};
+            --radius: {{ theme.spacing.border_radius }};
+            --font-family: {{ theme.fonts.family }};
+            --font-size: {{ theme.fonts.size_base }};
+        }
+        
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size);
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--surface);
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+        }
+        
+        .editor-panel {
+            background: var(--surface);
+            border-radius: calc(var(--radius) * 2);
+            padding: 32px;
+        }
+        
+        .preview-panel {
+            background: var(--surface);
+            border-radius: calc(var(--radius) * 2);
+            padding: 32px;
+            position: sticky;
+            top: 24px;
+            height: fit-content;
+        }
+        
+        .section {
+            margin-bottom: 32px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .level-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            padding: 4px;
+            background: var(--background);
+            border-radius: var(--radius);
+        }
+        
+        .level-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-radius: calc(var(--radius) - 2px);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .level-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .level-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .color-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .color-field label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: capitalize;
+        }
+        
+        .color-input-wrapper {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .color-input-wrapper input[type="color"] {
+            width: 50px;
+            height: 40px;
+            border: 2px solid var(--background);
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+        
+        .color-input-wrapper input[type="text"] {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--background);
+            border-radius: var(--radius);
+            font-family: monospace;
+            font-size: 13px;
+            background: var(--background);
+            color: var(--text);
+        }
+        
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .preset-btn {
+            padding: 16px;
+            border: 2px solid var(--background);
+            background: var(--background);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        
+        .preset-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .preset-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .preset-colors {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .preset-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .form-group select,
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--background);
+            border-radius: var(--radius);
+            font-family: var(--font-family);
+            font-size: 14px;
+            background: var(--background);
+            color: var(--text);
+        }
+        
+        .slider-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .slider-group input[type="range"] {
+            flex: 1;
+        }
+        
+        .slider-value {
+            min-width: 50px;
+            text-align: right;
+            font-family: monospace;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .logo-upload {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .logo-preview {
+            width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+            padding: 16px;
+            background: var(--background);
+            border-radius: var(--radius);
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: -9999px;
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        
+        .file-input-label:hover {
+            opacity: 0.9;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 2px solid var(--background);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: var(--background);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--text-secondary);
+            color: white;
+        }
+        
+        .preview-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        
+        .preview-card {
+            background: var(--background);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .preview-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        
+        .preview-card p {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .preview-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .preview-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: calc(var(--radius) - 2px);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .preview-btn-primary { background: var(--primary); color: white; }
+        .preview-btn-secondary { background: var(--secondary); color: white; }
+        .preview-btn-success { background: var(--success); color: white; }
+        .preview-btn-warning { background: var(--warning); color: white; }
+        .preview-btn-danger { background: var(--danger); color: white; }
+        
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+        
+        .alert-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .alert-error {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Theme Settings</h1>
+            <a href="/" class="back-btn">← Back to Platform</a>
+        </div>
+        
+        <div id="alert-container"></div>
+        
+        <div class="content">
+            <div class="editor-panel">
+                <!-- Level Selector -->
+                <div class="section">
+                    <div class="section-title">📐 Customization Level</div>
+                    <div class="level-selector">
+                        <button class="level-btn {% if user.role == 'platform_owner' %}{% else %}hidden{% endif %}" 
+                                data-level="platform" 
+                                {% if user.role != 'platform_owner' %}disabled{% endif %}>
+                            🌐 Platform-wide
+                        </button>
+                        <button class="level-btn active" 
+                                data-level="tenant"
+                                {% if not tenant %}disabled{% endif %}>
+                            🏢 My Organization
+                        </button>
+                        <button class="level-btn" 
+                                data-level="app">
+                            📱 Per App
+                        </button>
+                    </div>
+                    <div id="app-selector" class="hidden">
+                        <select id="app-select">
+                            <option value="">Select an app...</option>
+                            <option value="etl-studio">ETL Studio</option>
+                            <option value="testing-app">Testing App</option>
+                            <option value="crm-studio">CRM Studio</option>
+                            <option value="project-manager">Project Manager</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Presets -->
+                <div class="section">
+                    <div class="section-title">🎭 Preset Themes</div>
+                    <div class="preset-buttons">
+                        {% for preset_name, preset_data in presets.items() %}
+                        <button class="preset-btn" onclick="applyPreset('{{ preset_name }}')">
+                            <div class="preset-name">{{ preset_name }}</div>
+                            <div class="preset-colors">
+                                <div class="preset-color" style="background: {{ preset_data.colors.primary }}"></div>
+                                <div class="preset-color" style="background: {{ preset_data.colors.secondary }}"></div>
+                                <div class="preset-color" style="background: {{ preset_data.colors.success }}"></div>
+                                <div class="preset-color" style="background: {{ preset_data.colors.warning }}"></div>
+                                <div class="preset-color" style="background: {{ preset_data.colors.danger }}"></div>
+                            </div>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Colors -->
+                <div class="section">
+                    <div class="section-title">🎨 Colors</div>
+                    <div class="color-grid">
+                        {% for color_name, color_value in theme.colors.items() %}
+                        <div class="color-field">
+                            <label>{{ color_name.replace('_', ' ') }}</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" 
+                                       id="color-{{ color_name }}" 
+                                       value="{{ color_value }}"
+                                       onchange="updateColorText('{{ color_name }}', this.value)">
+                                <input type="text" 
+                                       id="color-text-{{ color_name }}" 
+                                       value="{{ color_value }}"
+                                       onchange="updateColorPicker('{{ color_name }}', this.value)">
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Fonts -->
+                <div class="section">
+                    <div class="section-title">🔤 Typography</div>
+                    <div class="form-group">
+                        <label>Font Family</label>
+                        <select id="font-family">
+                            <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif">System Default</option>
+                            <option value="'Inter', sans-serif">Inter</option>
+                            <option value="'Roboto', sans-serif">Roboto</option>
+                            <option value="'Poppins', sans-serif">Poppins</option>
+                            <option value="'Open Sans', sans-serif">Open Sans</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Base Font Size</label>
+                        <div class="slider-group">
+                            <input type="range" id="font-size-base" min="12" max="18" value="14" onchange="updateFontSize()">
+                            <span class="slider-value" id="font-size-value">14px</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Spacing -->
+                <div class="section">
+                    <div class="section-title">📏 Spacing</div>
+                    <div class="form-group">
+                        <label>Spacing Unit</label>
+                        <div class="slider-group">
+                            <input type="range" id="spacing-unit" min="4" max="16" value="8" onchange="updateSpacing()">
+                            <span class="slider-value" id="spacing-value">8px</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Border Radius</label>
+                        <div class="slider-group">
+                            <input type="range" id="border-radius" min="0" max="20" value="8" onchange="updateBorderRadius()">
+                            <span class="slider-value" id="radius-value">8px</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Logo Upload -->
+                <div class="section">
+                    <div class="section-title">🖼️ Logo</div>
+                    <div class="logo-upload">
+                        <img id="logo-preview" class="logo-preview hidden" alt="Logo preview">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="logo-file" accept=".png,.svg,.jpg,.jpeg" onchange="uploadLogo()">
+                            <label for="logo-file" class="file-input-label">📤 Upload Logo</label>
+                        </div>
+                        <small style="color: var(--text-secondary);">PNG, SVG, JPG (max 5MB)</small>
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="saveTheme()">💾 Save Theme</button>
+                    <button class="btn btn-secondary" onclick="resetTheme()">↺ Reset to Default</button>
+                </div>
+            </div>
+            
+            <div class="preview-panel">
+                <div class="preview-title">Live Preview</div>
+                
+                <div class="preview-card">
+                    <h3>Sample Card</h3>
+                    <p>This is how your theme will look across the platform.</p>
+                    <div class="preview-buttons">
+                        <button class="preview-btn preview-btn-primary">Primary</button>
+                        <button class="preview-btn preview-btn-secondary">Secondary</button>
+                        <button class="preview-btn preview-btn-success">Success</button>
+                        <button class="preview-btn preview-btn-warning">Warning</button>
+                        <button class="preview-btn preview-btn-danger">Danger</button>
+                    </div>
+                </div>
+                
+                <div class="preview-card">
+                    <h3>Typography Preview</h3>
+                    <p>The quick brown fox jumps over the lazy dog.</p>
+                    <p style="font-size: 12px;">Small text for secondary information.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const currentUser = {{ user|tojson }};
+        const currentTenant = {{ tenant|tojson }};
+        const presets = {{ presets|tojson }};
+        
+        let currentLevel = 'tenant';
+        let currentTheme = {{ theme|tojson }};
+        let logoPath = currentTheme.logo_path || null;  // Load existing logo path
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial values
+            document.getElementById('font-family').value = currentTheme.fonts.family;
+            document.getElementById('font-size-base').value = parseInt(currentTheme.fonts.size_base);
+            document.getElementById('spacing-unit').value = parseInt(currentTheme.spacing.unit);
+            document.getElementById('border-radius').value = parseInt(currentTheme.spacing.border_radius);
+            
+            updateFontSize();
+            updateSpacing();
+            updateBorderRadius();
+            
+            // Load existing logo if available
+            if (logoPath) {
+                const preview = document.getElementById('logo-preview');
+                preview.src = '/' + logoPath;
+                preview.classList.remove('hidden');
+            }
+            
+            // Level selector handlers
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.disabled) return;
+                    
+                    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentLevel = btn.dataset.level;
+                    
+                    // Show/hide app selector
+                    document.getElementById('app-selector').classList.toggle('hidden', currentLevel !== 'app');
+                });
+            });
+        });
+        
+        function updateColorText(name, value) {
+            document.getElementById(`color-text-${name}`).value = value;
+            updateCSSVariable(name, value);
+        }
+        
+        function updateColorPicker(name, value) {
+            document.getElementById(`color-${name}`).value = value;
+            updateCSSVariable(name, value);
+        }
+        
+        function updateCSSVariable(name, value) {
+            document.documentElement.style.setProperty(`--${name.replace('_', '-')}`, value);
+        }
+        
+        function updateFontSize() {
+            const size = document.getElementById('font-size-base').value;
+            document.getElementById('font-size-value').textContent = `${size}px`;
+            document.documentElement.style.setProperty('--font-size', `${size}px`);
+        }
+        
+        function updateSpacing() {
+            const spacing = document.getElementById('spacing-unit').value;
+            document.getElementById('spacing-value').textContent = `${spacing}px`;
+            document.documentElement.style.setProperty('--spacing', `${spacing}px`);
+        }
+        
+        function updateBorderRadius() {
+            const radius = document.getElementById('border-radius').value;
+            document.getElementById('radius-value').textContent = `${radius}px`;
+            document.documentElement.style.setProperty('--radius', `${radius}px`);
+        }
+        
+        function applyPreset(presetName) {
+            const preset = presets[presetName];
+            if (!preset) return;
+            
+            // Update color inputs
+            Object.keys(preset.colors).forEach(colorName => {
+                const value = preset.colors[colorName];
+                document.getElementById(`color-${colorName}`).value = value;
+                document.getElementById(`color-text-${colorName}`).value = value;
+                updateCSSVariable(colorName, value);
+            });
+            
+            showAlert('success', `Applied ${presetName} preset`);
+        }
+        
+        async function uploadLogo() {
+            const fileInput = document.getElementById('logo-file');
+            const file = fileInput.files[0];
+            if (!file) return;
+            
+            // Show preview immediately using FileReader
+            const preview = document.getElementById('logo-preview');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('level', currentLevel);
+            
+            try {
+                const response = await fetch('/api/theme/logo', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    logoPath = data.logo_path;
+                    showAlert('success', 'Logo uploaded successfully');
+                } else {
+                    showAlert('error', data.error || 'Upload failed');
+                    // Reset preview on error
+                    preview.src = '';
+                    preview.classList.add('hidden');
+                }
+            } catch (error) {
+                showAlert('error', 'Upload failed: ' + error.message);
+                // Reset preview on error
+                preview.src = '';
+                preview.classList.add('hidden');
+            }
+        }
+        
+        async function saveTheme() {
+            // Collect theme data
+            const themeData = {
+                colors: {},
+                fonts: {
+                    family: document.getElementById('font-family').value,
+                    size_base: document.getElementById('font-size-base').value + 'px',
+                    size_heading: '24px'
+                },
+                spacing: {
+                    unit: document.getElementById('spacing-unit').value + 'px',
+                    border_radius: document.getElementById('border-radius').value + 'px'
+                }
+            };
+            
+            // Get all colors
+            const colorInputs = document.querySelectorAll('[id^="color-text-"]');
+            colorInputs.forEach(input => {
+                const colorName = input.id.replace('color-text-', '');
+                themeData.colors[colorName] = input.value;
+            });
+            
+            if (logoPath) {
+                themeData.logo_path = logoPath;
+            }
+            
+            // Determine endpoint
+            let endpoint = '/api/theme/tenant';
+            if (currentLevel === 'platform') {
+                endpoint = '/api/theme/platform';
+                themeData.name = 'Custom Platform Theme';
+            } else if (currentLevel === 'app') {
+                endpoint = '/api/theme/app';
+                themeData.app_name = document.getElementById('app-select').value;
+                if (!themeData.app_name) {
+                    showAlert('error', 'Please select an app');
+                    return;
+                }
+            }
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(themeData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Update currentTheme with saved data
+                    if (data.theme) {
+                        currentTheme = data.theme;
+                        if (data.theme.logo_path) {
+                            logoPath = data.theme.logo_path;
+                            const preview = document.getElementById('logo-preview');
+                            preview.src = '/' + logoPath;
+                            preview.classList.remove('hidden');
+                        }
+                    }
+                    showAlert('success', 'Theme saved successfully! Refresh the page to see changes.');
+                } else {
+                    showAlert('error', data.error || 'Save failed');
+                }
+            } catch (error) {
+                showAlert('error', 'Save failed: ' + error.message);
+            }
+        }
+        
+        function resetTheme() {
+            if (!confirm('Reset theme to default? This will discard all changes.')) return;
+            location.reload();
+        }
+        
+        function showAlert(type, message) {
+            const container = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            container.appendChild(alert);
+            
+            setTimeout(() => alert.remove(), 5000);
+        }
+    </script>
+</body>
+</html>

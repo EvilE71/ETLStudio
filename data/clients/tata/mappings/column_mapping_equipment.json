@@ -1,0 +1,66 @@
+{
+  "_metadata": {
+    "description": "Column mapping: VDP Apparaten → Tello_In_Equipment",
+    "pipeline": "equipment",
+    "editable_by": "S4M",
+    "last_updated": "2025-11-23",
+    "timing": "CUTOVER period only - captures current equipment status"
+  },
+  "source_to_target": {
+    "Serienummer": "equipment_serial_number",
+    "Product": "product_name",
+    "Productnummer klant": "product_sku",
+    "EAN": "product_ean",
+    "Huidige status": "equipment_state",
+    "Gelinkte tags": "equipment_tag",
+    "Apparaat groep": "equipment_group_name",
+    "Workflow": "workflow_name",
+    "Eigenaar": "user_identifier",
+    "Certificaat code": "certificate_code",
+    "Certificaat type": "certificate_type",
+    "Certificaat van": "certificate_from",
+    "Certificaat tot": "certificate_to"
+  },
+  "target_columns": [
+    "product_type",
+    "product_ean",
+    "product_sku",
+    "product_name",
+    "equipment_serial_number",
+    "equipment_state",
+    "equipment_tag",
+    "workflow_name",
+    "equipment_group_name",
+    "certificate_code",
+    "certificate_type",
+    "certificate_from",
+    "certificate_to",
+    "user_identifier"
+  ],
+  "required_columns": [
+    "equipment_serial_number",
+    "product_sku",
+    "equipment_state"
+  ],
+  "transformations": {
+    "equipment_state": {
+      "type": "mapping",
+      "mapping_file": "status_mapping.json",
+      "description": "Map VDP status to TelloPort equipment states"
+    },
+    "equipment_serial_number": {
+      "type": "trim_and_uppercase",
+      "description": "Clean serial numbers"
+    },
+    "certificate_from": {
+      "type": "date",
+      "format": "ISO8601",
+      "description": "Convert to ISO date format"
+    },
+    "certificate_to": {
+      "type": "date",
+      "format": "ISO8601",
+      "description": "Convert to ISO date format"
+    }
+  }
+}

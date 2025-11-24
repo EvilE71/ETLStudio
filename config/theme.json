@@ -1,0 +1,24 @@
+{
+  "name": "ETL Studio Default",
+  "colors": {
+    "primary": "#2563eb",
+    "secondary": "#7c3aed",
+    "success": "#10b981",
+    "warning": "#f59e0b",
+    "danger": "#ef4444",
+    "background": "#ffffff",
+    "surface": "#f9fafb",
+    "text": "#111827",
+    "text_secondary": "#6b7280"
+  },
+  "fonts": {
+    "family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif",
+    "size_base": "14px",
+    "size_heading": "24px"
+  },
+  "spacing": {
+    "unit": "8px",
+    "border_radius": "8px"
+  },
+  "mode": "light"
+}

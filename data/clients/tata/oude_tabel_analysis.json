@@ -1,0 +1,209 @@
+{
+  "total_records": 17596,
+  "total_machines": 19,
+  "total_bins": 17596,
+  "total_modules": 44,
+  "total_unit_types": 21,
+  "total_bin_types": 22,
+  "machines": {
+    "Vending Machine \"S4MATIC0101\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 1001,
+      "Total_Bins": 1250,
+      "Modules": 29,
+      "Unit_Types": 9,
+      "Bin_Types": 11
+    },
+    "Vending Machine \"S4MATIC0102\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 999,
+      "Total_Bins": 713,
+      "Modules": 32,
+      "Unit_Types": 5,
+      "Bin_Types": 6
+    },
+    "Vending Machine \"S4MATIC0140\"": {
+      "Logical_Min": 90101,
+      "Logical_Max": 93613,
+      "Total_Bins": 468,
+      "Modules": 1,
+      "Unit_Types": 1,
+      "Bin_Types": 1
+    },
+    "Vending Machine \"S4MATIC0141\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 759,
+      "Modules": 8,
+      "Unit_Types": 5,
+      "Bin_Types": 6
+    },
+    "Vending Machine \"S4MATIC0142\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 1555,
+      "Modules": 9,
+      "Unit_Types": 6,
+      "Bin_Types": 7
+    },
+    "Vending Machine \"S4MATIC0143\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 2599,
+      "Modules": 9,
+      "Unit_Types": 6,
+      "Bin_Types": 7
+    },
+    "Vending Machine \"S4MATIC0144\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 2559,
+      "Modules": 8,
+      "Unit_Types": 5,
+      "Bin_Types": 6
+    },
+    "Vending Machine \"S4MATIC0145\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 641,
+      "Modules": 6,
+      "Unit_Types": 3,
+      "Bin_Types": 4
+    },
+    "Vending Machine \"S4MATIC0146\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 504,
+      "Modules": 3,
+      "Unit_Types": 2,
+      "Bin_Types": 2
+    },
+    "Vending Machine \"S4MATIC0147\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 605,
+      "Modules": 4,
+      "Unit_Types": 3,
+      "Bin_Types": 4
+    },
+    "Vending Machine \"S4MATIC0148\"": {
+      "Logical_Min": 90101,
+      "Logical_Max": 93613,
+      "Total_Bins": 468,
+      "Modules": 1,
+      "Unit_Types": 1,
+      "Bin_Types": 1
+    },
+    "Vending Machine \"S4MATIC0149\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 545,
+      "Modules": 4,
+      "Unit_Types": 4,
+      "Bin_Types": 4
+    },
+    "Vending Machine \"S4MATIC0150\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 618,
+      "Modules": 8,
+      "Unit_Types": 5,
+      "Bin_Types": 5
+    },
+    "Vending Machine \"S4MATIC0151\"": {
+      "Logical_Min": 90101,
+      "Logical_Max": 93613,
+      "Total_Bins": 468,
+      "Modules": 1,
+      "Unit_Types": 1,
+      "Bin_Types": 1
+    },
+    "Vending Machine \"S4MATIC0152\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 1569,
+      "Modules": 6,
+      "Unit_Types": 5,
+      "Bin_Types": 6
+    },
+    "Vending Machine \"S4MATIC0153\"": {
+      "Logical_Min": 90101,
+      "Logical_Max": 93613,
+      "Total_Bins": 468,
+      "Modules": 1,
+      "Unit_Types": 1,
+      "Bin_Types": 1
+    },
+    "Vending Machine \"S4MATIC0154\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 93613,
+      "Total_Bins": 625,
+      "Modules": 4,
+      "Unit_Types": 4,
+      "Bin_Types": 5
+    },
+    "Vending Machine \"S4MATIC0243\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 1001,
+      "Total_Bins": 1102,
+      "Modules": 2,
+      "Unit_Types": 1,
+      "Bin_Types": 2
+    },
+    "Vending Machine \"S4MATIC0278\"": {
+      "Logical_Min": 1,
+      "Logical_Max": 999,
+      "Total_Bins": 80,
+      "Modules": 3,
+      "Unit_Types": 2,
+      "Bin_Types": 3
+    }
+  },
+  "unit_types": {
+    "Dropstation": 8614,
+    "Dynabox (36 x 13)": 7020,
+    "LDQLS1239 (N)": 459,
+    "LDS24 3 x 8": 264,
+    "MLDS18 (6 X 3)": 234,
+    "LDS16 2 x 8": 192,
+    "LDSL40": 160,
+    "LDS08 (1x8)": 152,
+    "LDS18 3 x 6": 144,
+    "HLS5 (N)": 55,
+    "LDS10 2 X 5": 50,
+    "LDS10/2 lockers 2 x 5": 50,
+    "MLDS44_A5_A5_A5_D5_D5": 44,
+    "LDS32/2 4 x 8": 32,
+    "LDS30 3 x 10": 30,
+    "MLDS30 (6 X 5)": 30,
+    "LDS05 1 X 5": 25,
+    "LDSL15 3 x 5": 15,
+    "Master unit LDM08 4 x 2": 9,
+    "LDS09 3 X 3 (N)": 9,
+    "Master unit met ruimte voor printer LDM06 4 x 2": 8
+  },
+  "bin_types": {
+    "Kantelklep": 8600,
+    "Rotopoint-13-Half": 7020,
+    "Locker (23x12x40)": 372,
+    "QuickLock (1x1x5)": 351,
+    "Locker (23x20x40)": 238,
+    "Kast (24x25x40cm)": 234,
+    "Locker (15x20x40cm)": 160,
+    "Kast (23x45x40cm)": 152,
+    "Locker (32x12x40)": 144,
+    "Hooklock (9x10x2) (N)": 55,
+    "Locker (38x45x40)": 50,
+    "Locker (38x20x40)": 50,
+    "Locker A5 (11x12x50)": 36,
+    "Locker B5 (15x12x40)": 30,
+    "Locker (18x12x40)": 30,
+    "Locker Power (38x45x40)": 25,
+    "Kast (31x30x41cm)": 15,
+    "Frontdoor": 14,
+    "Locker (63x12x40) (N)": 9,
+    "Locker D5 (37x12x40)": 8,
+    "Locker Master (95x45x40)": 2,
+    "Locker Printer (20x45x40)": 1
+  }
+}

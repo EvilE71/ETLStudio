@@ -1,0 +1,17 @@
+{
+  "pipeline": "users",
+  "target_file": "Tello_In_Users.xlsx",
+  "columns": [
+    "user_identifier",
+    "user_name",
+    "user_badge",
+    "user_email",
+    "user_phone",
+    "user_active"
+  ],
+  "required_columns": [
+    "user_badge",
+    "user_name"
+  ],
+  "created_at": "2025-11-23T17:57:55.554531"
+}

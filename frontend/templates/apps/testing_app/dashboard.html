@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{% block title %}Testing App - Dashboard{% endblock %}
+
+{% block content %}
+<div class="app-header">
+    <div class="breadcrumb">
+        <a href="/">← Back to Apps</a>
+        <span>/</span>
+        <span>Testing App</span>
+    </div>
+    <h1>🧪 Testing App</h1>
+    <p>Automated Testing & Quality Assurance Platform</p>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Test Suites Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📋 Test Suites</h3>
+            <button class="btn btn-primary btn-sm">+ New Suite</button>
+        </div>
+        <div class="card-body">
+            <div class="test-suite-list">
+                <div class="test-suite-item">
+                    <div class="suite-icon">✅</div>
+                    <div class="suite-info">
+                        <h4>Frontend Integration Tests</h4>
+                        <p>156 tests • Last run: 2 hours ago</p>
+                    </div>
+                    <div class="suite-status">
+                        <span class="badge badge-success">Passing</span>
+                    </div>
+                </div>
+                <div class="test-suite-item">
+                    <div class="suite-icon">⚠️</div>
+                    <div class="suite-info">
+                        <h4>API Regression Tests</h4>
+                        <p>89 tests • Last run: 5 hours ago</p>
+                    </div>
+                    <div class="suite-status">
+                        <span class="badge badge-warning">1 Failing</span>
+                    </div>
+                </div>
+                <div class="test-suite-item">
+                    <div class="suite-icon">🔄</div>
+                    <div class="suite-info">
+                        <h4>E2E User Flows</h4>
+                        <p>42 tests • Running...</p>
+                    </div>
+                    <div class="suite-status">
+                        <span class="badge badge-info">Running</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Run Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>▶️ Quick Run</h3>
+        </div>
+        <div class="card-body">
+            <div class="quick-actions">
+                <button class="action-card" onclick="alert('Running all tests...')">
+                    <div class="action-icon">🚀</div>
+                    <div class="action-text">
+                        <h4>Run All Tests</h4>
+                        <p>287 total tests</p>
+                    </div>
+                </button>
+                <button class="action-card" onclick="alert('Running failed tests...')">
+                    <div class="action-icon">🔁</div>
+                    <div class="action-text">
+                        <h4>Retry Failed</h4>
+                        <p>1 failed test</p>
+                    </div>
+                </button>
+                <button class="action-card" onclick="alert('Running smoke tests...')">
+                    <div class="action-icon">💨</div>
+                    <div class="action-text">
+                        <h4>Smoke Tests</h4>
+                        <p>Quick validation</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Runs Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📊 Recent Runs</h3>
+        </div>
+        <div class="card-body">
+            <div class="runs-list">
+                <div class="run-item">
+                    <div class="run-status success">✓</div>
+                    <div class="run-info">
+                        <p><strong>Frontend Integration Tests</strong></p>
+                        <p class="run-time">156/156 passed • Duration: 2m 34s • 2 hours ago</p>
+                    </div>
+                </div>
+                <div class="run-item">
+                    <div class="run-status warning">!</div>
+                    <div class="run-info">
+                        <p><strong>API Regression Tests</strong></p>
+                        <p class="run-time">88/89 passed • Duration: 1m 12s • 5 hours ago</p>
+                    </div>
+                </div>
+                <div class="run-item">
+                    <div class="run-status success">✓</div>
+                    <div class="run-info">
+                        <p><strong>E2E User Flows</strong></p>
+                        <p class="run-time">42/42 passed • Duration: 8m 45s • Yesterday</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📈 Statistics</h3>
+        </div>
+        <div class="card-body">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">99.7%</div>
+                    <div class="stat-label">Pass Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">287</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">4m 23s</div>
+                    <div class="stat-label">Avg Duration</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Runs Today</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.app-header {
+    margin-bottom: 32px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.breadcrumb a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+}
+
+.test-suite-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.test-suite-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--color-background);
+    border-radius: var(--border-radius);
+}
+
+.suite-icon {
+    font-size: 32px;
+}
+
+.suite-info {
+    flex: 1;
+}
+
+.suite-info h4 {
+    margin: 0 0 4px 0;
+}
+
+.suite-info p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 16px;
+    background: var(--color-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: var(--color-primary);
+}
+
+.action-icon {
+    font-size: 36px;
+}
+
+.action-text {
+    text-align: center;
+}
+
+.action-text h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+}
+
+.action-text p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.runs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.run-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.run-status {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.run-status.success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.run-status.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.run-info p {
+    margin: 0;
+}
+
+.run-time {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+</style>
+{% endblock %}

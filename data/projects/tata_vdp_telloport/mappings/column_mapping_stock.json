@@ -1,0 +1,58 @@
+{
+  "_metadata": {
+    "description": "Column mapping: VDP Vending Voorraad → Tello_In_Stock",
+    "pipeline": "stock",
+    "editable_by": "S4M",
+    "last_updated": "2025-11-23",
+    "timing": "CUTOVER period only - captures current stock levels"
+  },
+  "source_to_target": {
+    "Vending Machine": "spot_name",
+    "Module Index": "module_index",
+    "Bin Index": "slot_index",
+    "Bin Type": "slot_type",
+    "Productnummer klant": "product_sku",
+    "EAN": "product_ean",
+    "Naam": "product_name",
+    "Type": "product_type",
+    "Serienummer": "equipment_serial_number",
+    "Aantal": "stock_quantity"
+  },
+  "target_columns": [
+    "product_type",
+    "product_name",
+    "product_sku",
+    "product_ean",
+    "equipment_serial_number",
+    "spot_name",
+    "module_index",
+    "slot_type",
+    "slot_index",
+    "stock_quantity"
+  ],
+  "required_columns": [
+    "spot_name",
+    "slot_index",
+    "product_sku",
+    "stock_quantity"
+  ],
+  "transformations": {
+    "stock_quantity": {
+      "type": "integer",
+      "description": "Ensure stock quantity is valid integer"
+    },
+    "product_type": {
+      "type": "conditional",
+      "conditions": [
+        {
+          "if": "equipment_serial_number is not null",
+          "then": "equipment"
+        },
+        {
+          "else": "consumable"
+        }
+      ],
+      "description": "Determine product type based on serial number presence"
+    }
+  }
+}

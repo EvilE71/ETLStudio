@@ -1,0 +1,32 @@
+{
+  "client": "tata",
+  "client_name": "TaTa Steel",
+  "deployment": {
+    "active": true,
+    "server": "37.97.190.49",
+    "port": 5001
+  },
+  "contact": {
+    "technical": "Erwin",
+    "business": "TaTa Team"
+  },
+  "pipelines": [
+    "products",
+    "equipment",
+    "stock",
+    "questionnaires"
+  ],
+  "features": {
+    "product_renaming": true,
+    "status_mapping": true,
+    "multi_language": ["nl", "en", "fr", "de"],
+    "certificate_handling": true,
+    "vending_machines": true
+  },
+  "customizations": {
+    "product_rename_mapping": "mappings/product_rename.json",
+    "status_mapping": "mappings/status_mapping.json",
+    "category_mapping": "mappings/categories.json"
+  },
+  "notes": "Primary client - 4 Excel files, 60+ sheets, complex multi-file transformations"
+}

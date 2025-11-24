@@ -1,0 +1,10 @@
+{
+  "mapping_type": "machine_rename",
+  "description": "Vending machine/module name mappings",
+  "source": "Extracted from SpotUnitSlotTaTaStock (5).xlsx - Transformation_Module",
+  "last_updated": "2025-11-23T17:03:53.953966",
+  "total_mappings": 0,
+  "editable": true,
+  "note": "Needs manual review - column names to be verified",
+  "mappings": {}
+}

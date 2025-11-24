@@ -1,0 +1,79 @@
+{
+  "issues": [
+    {
+      "type": "missing_data",
+      "severity": "critical",
+      "column": "Gebruikersnaam",
+      "count": 13312,
+      "percentage": "100.0%",
+      "message": "Gebruikersnaam: 13312 missing values (100.0%)"
+    }
+  ],
+  "warnings": [
+    {
+      "type": "missing_column",
+      "severity": "warning",
+      "message": "Could not find user identifier column"
+    },
+    {
+      "type": "missing_data",
+      "severity": "warning",
+      "column": "Badge code",
+      "count": 123,
+      "percentage": "0.9%",
+      "message": "Badge code: 123 missing values (0.9%)"
+    },
+    {
+      "type": "missing_data",
+      "severity": "warning",
+      "column": "Voornaam",
+      "count": 2,
+      "percentage": "0.0%",
+      "message": "Voornaam: 2 missing values (0.0%)"
+    },
+    {
+      "type": "test_data",
+      "severity": "warning",
+      "count": 3,
+      "message": "Found 3 potential test users (names contain \"test\", \"demo\", etc.)",
+      "action_required": "Review if these should be excluded"
+    }
+  ],
+  "stats": {
+    "total_users": 13313,
+    "columns": [
+      "Voornaam",
+      "Achternaam",
+      "E-mailadres",
+      "Gebruikersgroepen",
+      "Primaire gebruikersgroep",
+      "Extra gebruikersgroepen",
+      "Inloggen",
+      "Geregistreerd op",
+      "Verloopt op",
+      "Actief budget",
+      "Van",
+      "Tot",
+      "Personeelsnummer",
+      "Badge code",
+      "Security rollen",
+      "Aantal geldige certificaten",
+      "Telefoon",
+      "Fax",
+      "Taal",
+      "Gebruikersnaam",
+      "Aanspreektitel",
+      "Functie",
+      "Bestellen voor",
+      "Maat overal",
+      "Maat vest",
+      "Maat broek",
+      "Maat schoenen",
+      "Maat parka",
+      "Notities",
+      "Thuisbezorgadres",
+      "Training nodig"
+    ],
+    "duplicate_badges": 0
+  }
+}

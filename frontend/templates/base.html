@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ETL Studio{% endblock %}</title>
+    
+    <!-- Theme CSS Variables (injected from backend) -->
+    <style id="theme-variables">
+        :root {
+            /* Colors */
+            --color-primary: {{ theme.colors.primary }};
+            --color-secondary: {{ theme.colors.secondary }};
+            --color-success: {{ theme.colors.success }};
+            --color-warning: {{ theme.colors.warning }};
+            --color-danger: {{ theme.colors.danger }};
+            --color-background: {{ theme.colors.background }};
+            --color-surface: {{ theme.colors.surface }};
+            --color-text: {{ theme.colors.text }};
+            --color-text-secondary: {{ theme.colors.text_secondary }};
+            
+            /* Fonts */
+            --font-family: {{ theme.fonts.family }};
+            --font-size-base: {{ theme.fonts.size_base }};
+            --font-size-heading: {{ theme.fonts.size_heading }};
+            
+            /* Spacing */
+            --spacing-unit: {{ theme.spacing.unit }};
+            --spacing-xs: calc(var(--spacing-unit) * 0.5);
+            --spacing-sm: var(--spacing-unit);
+            --spacing-md: calc(var(--spacing-unit) * 2);
+            --spacing-lg: calc(var(--spacing-unit) * 3);
+            --spacing-xl: calc(var(--spacing-unit) * 4);
+            
+            /* Border */
+            --border-radius: {{ theme.spacing.border_radius }};
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        {% if theme.mode == 'dark' %}
+        :root {
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        {% endif %}
+    </style>
+    
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="/static/css/base.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                {% if theme.logo_path %}
+                <img src="/{{ theme.logo_path }}" alt="Logo" class="nav-logo" style="height: 32px; margin-right: 8px;">
+                {% else %}
+                <span class="logo">⚡</span>
+                {% endif %}
+                <span class="brand-text">ETL Studio</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                    Dashboard
+                </a>
+                
+                <!-- User Menu -->
+                <div class="user-menu">
+                    <button class="user-button" onclick="toggleUserMenu()">
+                        <span class="user-avatar">{{ session.user_name[0] if session.user_name else 'U' }}</span>
+                        <span class="user-name">{{ session.user_name or 'User' }}</span>
+                        <span class="user-role-badge">{{ session.user_role }}</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <strong>{{ session.user_email }}</strong>
+                            <small>{{ session.user_role.replace('_', ' ').title() }}</small>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="/profile" class="dropdown-item">Profile</a>
+                        <a href="#" onclick="logout(); return false;" class="dropdown-item">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+    
+    <!-- Base JavaScript -->
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script>
+        // User menu toggle
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+        
+        // Close dropdown when clicking outside
+        window.addEventListener('click', (e) => {
+            if (!e.target.matches('.user-button') && !e.target.closest('.user-button')) {
+                const dropdown = document.getElementById('userDropdown');
+                if (dropdown) dropdown.classList.remove('show');
+            }
+        });
+        
+        // Logout function
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout failed:', error);
+                window.location.href = '/login';
+            }
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

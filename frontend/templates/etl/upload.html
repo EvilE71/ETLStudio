@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETL Studio - Upload</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --radius: 8px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .upload-section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 48px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--background);
+        }
+        
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .upload-text {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        
+        .upload-hint {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-info {
+            margin-top: 24px;
+            padding: 16px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: var(--radius);
+            display: none;
+        }
+        
+        .file-info.show {
+            display: block;
+        }
+        
+        .file-name {
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+        
+        .file-size {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .btn-primary:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        
+        .analysis-section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .analysis-section.show {
+            display: block;
+        }
+        
+        .sheet-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        
+        .sheet-tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+        
+        .sheet-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .sheet-content {
+            display: none;
+        }
+        
+        .sheet-content.active {
+            display: block;
+        }
+        
+        .column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .column-card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+        
+        .column-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        
+        .column-type {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #e0e7ff;
+            color: #4f46e5;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .column-stats {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .sample-values {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+        
+        .sample-values strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .sample-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .sample-list li {
+            padding: 2px 0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 32px;
+            color: var(--text-secondary);
+        }
+        
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .alert {
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+        }
+        
+        .alert-success {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+        }
+        
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 ETL Studio - Upload & Analyze</h1>
+            <a href="/" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+        
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Drop Excel or CSV file here</div>
+                <div class="upload-hint">or click to browse (max 100MB)</div>
+                <input type="file" id="fileInput" class="file-input" accept=".xlsx,.xls,.csv">
+            </div>
+            
+            <div class="file-info" id="fileInfo">
+                <div class="file-name" id="fileName"></div>
+                <div class="file-size" id="fileSize"></div>
+            </div>
+            
+            <div style="margin-top: 24px; text-align: center;">
+                <button class="btn btn-primary" id="analyzeBtn" disabled>
+                    🔍 Analyze File
+                </button>
+            </div>
+        </div>
+        
+        <div class="analysis-section" id="analysisSection">
+            <h2 style="margin-bottom: 24px;">File Analysis</h2>
+            <div id="analysisContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFile = null;
+        let analysisData = null;
+        
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const analysisSection = document.getElementById('analysisSection');
+        
+        // Click to upload
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // File selected
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        });
+        
+        // Drag & drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        });
+        
+        function handleFile(file) {
+            // Validate file type
+            const validTypes = ['.xlsx', '.xls', '.csv'];
+            const ext = '.' + file.name.split('.').pop().toLowerCase();
+            
+            if (!validTypes.includes(ext)) {
+                alert('Please upload Excel (.xlsx, .xls) or CSV (.csv) files only');
+                return;
+            }
+            
+            // Validate file size (100MB)
+            if (file.size > 100 * 1024 * 1024) {
+                alert('File too large. Maximum size is 100MB');
+                return;
+            }
+            
+            selectedFile = file;
+            
+            // Show file info
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            fileInfo.classList.add('show');
+            
+            // Enable analyze button
+            analyzeBtn.disabled = false;
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+        
+        analyzeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+            
+            // Show loading
+            analysisSection.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>Analyzing file...</div>
+                </div>
+            `;
+            analysisSection.classList.add('show');
+            
+            // Upload and analyze
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            
+            try {
+                const response = await fetch('/api/etl/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    analysisData = data;
+                    displayAnalysis(data);
+                } else {
+                    analysisSection.innerHTML = `
+                        <div class="alert alert-error">
+                            ❌ ${data.error || 'Analysis failed'}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                analysisSection.innerHTML = `
+                    <div class="alert alert-error">
+                        ❌ Upload failed: ${error.message}
+                    </div>
+                `;
+            }
+        });
+        
+        function displayAnalysis(data) {
+            const sheets = data.analysis.sheets;
+            const details = data.analysis.details;
+            
+            let html = `
+                <div class="alert alert-success">
+                    ✅ Analysis complete! Found ${sheets.length} sheet(s)
+                </div>
+            `;
+            
+            // Sheet tabs
+            if (sheets.length > 1) {
+                html += '<div class="sheet-tabs">';
+                sheets.forEach((sheet, idx) => {
+                    html += `
+                        <button class="sheet-tab ${idx === 0 ? 'active' : ''}" onclick="switchSheet('${sheet}')">
+                            ${sheet} (${details[sheet].row_count} rows)
+                        </button>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            // Sheet contents
+            sheets.forEach((sheet, idx) => {
+                const sheetData = details[sheet];
+                html += `
+                    <div class="sheet-content ${idx === 0 ? 'active' : ''}" id="sheet-${sheet}">
+                        <h3 style="margin-bottom: 16px;">${sheet} - ${sheetData.row_count} rows, ${sheetData.columns.length} columns</h3>
+                        <div class="column-grid">
+                `;
+                
+                sheetData.columns.forEach(col => {
+                    html += `
+                        <div class="column-card">
+                            <div class="column-name">${col.name}</div>
+                            <span class="column-type">${col.dtype}</span>
+                            <div class="column-stats">
+                                📊 Unique: ${col.unique_count} | Nulls: ${col.null_count}
+                            </div>
+                    `;
+                    
+                    if (col.stats) {
+                        html += `
+                            <div class="column-stats">
+                                📈 Min: ${col.stats.min?.toFixed(2)} | Max: ${col.stats.max?.toFixed(2)} | Avg: ${col.stats.mean?.toFixed(2)}
+                            </div>
+                        `;
+                    }
+                    
+                    if (col.pattern) {
+                        html += `
+                            <div class="column-stats">
+                                🔍 Pattern: ${col.pattern}
+                            </div>
+                        `;
+                    }
+                    
+                    if (col.sample_values && col.sample_values.length > 0) {
+                        html += `
+                            <div class="sample-values">
+                                <strong>Sample values:</strong>
+                                <ul class="sample-list">
+                        `;
+                        col.sample_values.slice(0, 3).forEach(val => {
+                            html += `<li>• ${val}</li>`;
+                        });
+                        html += '</ul></div>';
+                    }
+                    
+                    html += '</div>';
+                });
+                
+                html += '</div></div>';
+            });
+            
+            // Next steps
+            html += `
+                <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border);">
+                    <h3 style="margin-bottom: 16px;">Next Steps</h3>
+                    <button class="btn btn-primary" onclick="createTemplate()">
+                        ⚙️ Create Mapping Template
+                    </button>
+                    <button class="btn btn-primary" onclick="runJob()" style="margin-left: 8px;">
+                        ▶️ Run ETL Job
+                    </button>
+                </div>
+            `;
+            
+            analysisSection.innerHTML = html;
+        }
+        
+        function switchSheet(sheetName) {
+            // Update tabs
+            document.querySelectorAll('.sheet-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.textContent.startsWith(sheetName));
+            });
+            
+            // Update content
+            document.querySelectorAll('.sheet-content').forEach(content => {
+                content.classList.toggle('active', content.id === `sheet-${sheetName}`);
+            });
+        }
+        
+        function createTemplate() {
+            alert('Template creation will be implemented next!');
+        }
+        
+        function runJob() {
+            alert('Job execution will be implemented next!');
+        }
+    </script>
+</body>
+</html>

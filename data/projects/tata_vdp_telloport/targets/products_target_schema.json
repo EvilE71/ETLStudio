@@ -1,0 +1,16 @@
+{
+  "pipeline": "products",
+  "target_file": "Tello_In_Products.xlsx",
+  "columns": [
+    "product_ean",
+    "product_sku",
+    "product_type",
+    "product_name",
+    "product_category_name"
+  ],
+  "required_columns": [
+    "product_ean",
+    "product_sku"
+  ],
+  "created_at": "2025-11-23T17:57:55.556778"
+}

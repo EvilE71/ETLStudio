@@ -1,0 +1,113 @@
+{
+  "_metadata": {
+    "description": "Column mapping: OctoParse Machine Bins → Tello_In_Spot_Slot",
+    "pipeline": "vending_config",
+    "editable_by": "S4M",
+    "last_updated": "2025-11-23",
+    "filter_rules": {
+      "exclude_if": [
+        "module_type contains 'QL' (QuickLock modules)",
+        "slot_type == 'Kantelklep'",
+        "slot_type contains 'Delete'"
+      ],
+      "impact": "Filters out ~51% of records (9,059 out of 17,596)"
+    }
+  },
+  "source_to_target": {
+    "Machine": "spot_name",
+    "Module": "module_name",
+    "Module Type": "module_type",
+    "Module Index": "module_index",
+    "Bin Index": "slot_index",
+    "Bin Type": "slot_type",
+    "Row": "slot_row",
+    "Column": "slot_column",
+    "Width": "slot_width",
+    "Height": "slot_height",
+    "Depth": "slot_depth"
+  },
+  "target_columns": [
+    "spot_name",
+    "module_name",
+    "module_type",
+    "module_index",
+    "module_width",
+    "module_height",
+    "module_depth",
+    "slot_index",
+    "slot_number",
+    "slot_type",
+    "slot_status",
+    "slot_row",
+    "slot_column",
+    "slot_width",
+    "slot_height",
+    "slot_depth",
+    "slot_display",
+    "slot_location_x",
+    "slot_location_y",
+    "module_doors"
+  ],
+  "required_columns": [
+    "spot_name",
+    "module_index",
+    "slot_index",
+    "slot_type"
+  ],
+  "calculated_fields": {
+    "slot_location_x": {
+      "formula": "(slot_column - 1) * slot_width",
+      "description": "X coordinate for visual display",
+      "depends_on": ["slot_column", "slot_width"]
+    },
+    "slot_location_y": {
+      "formula": "(slot_row - 1) * slot_height",
+      "description": "Y coordinate for visual display",
+      "depends_on": ["slot_row", "slot_height"]
+    },
+    "slot_number": {
+      "formula": "concat(module_index, '_', slot_index)",
+      "description": "Unique slot identifier within module"
+    }
+  },
+  "transformations": {
+    "slot_status": {
+      "type": "default_value",
+      "value": "available",
+      "description": "Default slot status for new vending config"
+    },
+    "slot_display": {
+      "type": "default_value",
+      "value": true,
+      "description": "Display slot in UI by default"
+    }
+  },
+  "filters": {
+    "exclude_records": {
+      "description": "S4M filter rules - exclude specific module/slot types",
+      "conditions": [
+        {
+          "field": "module_type",
+          "operator": "contains",
+          "value": "QL",
+          "case_sensitive": false,
+          "reason": "QuickLock modules not imported to TelloPort"
+        },
+        {
+          "field": "slot_type",
+          "operator": "equals",
+          "value": "Kantelklep",
+          "reason": "Kantelklep bins not managed in TelloPort"
+        },
+        {
+          "field": "slot_type",
+          "operator": "contains",
+          "value": "Delete",
+          "case_sensitive": false,
+          "reason": "Marked for deletion"
+        }
+      ],
+      "logic": "OR"
+    }
+  }
+}

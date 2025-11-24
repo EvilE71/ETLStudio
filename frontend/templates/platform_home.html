@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Apps - MyPersonalDeveloper</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --surface: #ffffff;
+            --background: #f8fafc;
+            --text: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* Header */
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            font-size: 32px;
+        }
+
+        .brand-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .tenant-badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--background);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-menu:hover {
+            background: var(--border);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .welcome {
+            margin-bottom: 48px;
+        }
+
+        .welcome h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* App Grid */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .app-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            cursor: grab;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .app-card:active {
+            cursor: grabbing;
+        }
+
+        .app-card.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .app-card.drag-over {
+            border: 2px dashed var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .app-card:hover:not(.dragging) {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .drag-handle {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: grab;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .app-card:hover .drag-handle {
+            opacity: 1;
+        }
+
+        .app-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .app-header {
+            margin-bottom: 12px;
+        }
+
+        .app-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .app-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .app-status.active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .app-status.available {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .app-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .app-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--background);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .app-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Logout and Settings buttons */
+        .logout-btn,
+        .settings-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover,
+        .settings-btn:hover {
+            background: var(--border);
+        }
+        
+        .settings-btn {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .settings-btn:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo">🚀</div>
+                <div class="brand-text">
+                    <h1>MyPersonalDeveloper</h1>
+                    <p>Your Business Application Platform</p>
+                </div>
+            </div>
+            <div class="user-info">
+                {% if tenant %}
+                <div class="tenant-badge">{{ tenant.name }}</div>
+                {% endif %}
+                <div class="user-menu">
+                    <div class="user-avatar">{{ session.user_name[0] if session.user_name else 'U' }}</div>
+                    <span>{{ session.user_name }}</span>
+                </div>
+                {% if user.role in ['platform_owner', 'reseller_admin', 'customer_owner'] %}
+                <button class="settings-btn" onclick="window.location.href='/settings/theme'">🎨 Theme</button>
+                {% endif %}
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="welcome">
+            <h2>Welcome back, {{ user.first_name }}!</h2>
+            <p>Select an app to get started or deploy a new application for your business.</p>
+        </div>
+
+        <div class="apps-grid" id="appsGrid">
+            <!-- ETL Studio App -->
+            <div class="app-card" draggable="true" data-app-id="etl-studio" onclick="if(!event.target.closest('button')) window.location.href='/etl'">
+                <div class="drag-handle">⋮⋮</div>
+                <div class="app-icon">⚡</div>
+                <div class="app-header">
+                    <h3 class="app-name">ETL Studio</h3>
+                    <span class="app-status active">Active</span>
+                </div>
+                <p class="app-description">
+                    Multi-tenant data pipeline platform. Extract, transform, and load data from multiple sources 
+                    with automated validation and quality checks.
+                </p>
+                <div class="app-actions">
+                    <a href="/etl" class="btn btn-primary">Open App</a>
+                    <button class="btn btn-secondary" onclick="event.stopPropagation(); alert('Settings coming soon')">Settings</button>
+                </div>
+                <div class="app-meta">
+                    <div class="meta-item">
+                        <span>📊</span>
+                        <span>13,313 records processed</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>⏱️</span>
+                        <span>Last used: Today</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing App -->
+            <div class="app-card" draggable="true" data-app-id="testing-app" onclick="if(!event.target.closest('button')) window.location.href='/apps/testing-app'">
+                <div class="drag-handle">⋮⋮</div>
+                <div class="app-icon">🧪</div>
+                <div class="app-header">
+                    <h3 class="app-name">Testing App</h3>
+                    <span class="app-status active">Active</span>
+                </div>
+                <p class="app-description">
+                    Automated testing platform for web applications. Create, run, and monitor test suites 
+                    with detailed reporting and CI/CD integration.
+                </p>
+                <div class="app-actions">
+                    <a href="/apps/testing-app" class="btn btn-primary">Open App</a>
+                    <button class="btn btn-secondary" onclick="event.stopPropagation(); alert('Settings coming soon')">Settings</button>
+                </div>
+                <div class="app-meta">
+                    <div class="meta-item">
+                        <span>✅</span>
+                        <span>156 tests passing</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>⏱️</span>
+                        <span>Last run: 2 hours ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CRM App (Available to Deploy) -->
+            <div class="app-card" draggable="true" data-app-id="crm-studio" style="opacity: 0.7; cursor: not-allowed;">
+                <div class="drag-handle">⋮⋮</div>
+                <div class="app-icon">👥</div>
+                <div class="app-header">
+                    <h3 class="app-name">CRM Studio</h3>
+                    <span class="app-status available">Available</span>
+                </div>
+                <p class="app-description">
+                    Customer relationship management system. Track leads, manage contacts, 
+                    automate workflows, and analyze sales performance.
+                </p>
+                <div class="app-actions">
+                    <button class="btn btn-primary" onclick="event.stopPropagation(); alert('Deploy CRM? This will create a new app instance.')">Deploy App</button>
+                </div>
+                <div class="app-meta">
+                    <div class="meta-item">
+                        <span>💰</span>
+                        <span>€29/month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Manager App (Active for Admins) -->
+            {% if user.role in ['platform_owner', 'reseller_admin', 'customer_owner'] %}
+            <div class="app-card" draggable="true" data-app-id="theme-manager" onclick="if(!event.target.closest('button')) window.location.href='/settings/theme'">
+                <div class="drag-handle">⋮⋮</div>
+                <div class="app-icon">🎨</div>
+                <div class="app-header">
+                    <h3 class="app-name">Theme Manager</h3>
+                    <span class="app-status active">Active</span>
+                </div>
+                <p class="app-description">
+                    Customize your platform's look and feel. Change colors, fonts, spacing, 
+                    and upload your logo. Apply presets or create custom themes.
+                </p>
+                <div class="app-actions">
+                    <a href="/settings/theme" class="btn btn-primary">Open Theme Editor</a>
+                    <button class="btn btn-secondary" onclick="event.stopPropagation(); alert('Theme settings available at organization and app level')">Info</button>
+                </div>
+                <div class="app-meta">
+                    <div class="meta-item">
+                        <span>🎭</span>
+                        <span>4 presets available</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>📐</span>
+                        <span>3 customization levels</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- EIAM Studio App (Available to Deploy) -->
+            <div class="app-card" draggable="true" data-app-id="eiam-studio" style="opacity: 0.7; cursor: not-allowed;">
+                <div class="drag-handle">⋮⋮</div>
+                <div class="app-icon">📝</div>
+                <div class="app-header">
+                    <h3 class="app-name">EIAM Studio</h3>
+                    <span class="app-status available">Available</span>
+                </div>
+                <p class="app-description">
+                    Enterprise requirements gathering and analysis tool. Capture stakeholder needs, 
+                    define user stories, and track project requirements with AI assistance.
+                </p>
+                <div class="app-actions">
+                    <button class="btn btn-primary" onclick="event.stopPropagation(); alert('Deploy EIAM Studio? This will create a new app instance.')">Deploy App</button>
+                </div>
+                <div class="app-meta">
+                    <div class="meta-item">
+                        <span>🎯</span>
+                        <span>AI-powered analysis</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>💰</span>
+                        <span>€39/month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Management App (Available to Deploy) -->
+            <div class="app-card" draggable="true" data-app-id="project-manager" style="opacity: 0.7; cursor: not-allowed;">
+                <div class="drag-handle">⋮⋮</div>
+                <div class="app-icon">📋</div>
+                <div class="app-header">
+                    <h3 class="app-name">Project Manager</h3>
+                    <span class="app-status available">Available</span>
+                </div>
+                <p class="app-description">
+                    Complete project management solution. Track tasks, manage resources, 
+                    monitor timelines, and collaborate with your team.
+                </p>
+                <div class="app-actions">
+                    <button class="btn btn-primary" onclick="event.stopPropagation(); alert('Deploy Project Manager? This will create a new app instance.')">Deploy App</button>
+                </div>
+                <div class="app-meta">
+                    <div class="meta-item">
+                        <span>💰</span>
+                        <span>€49/month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout failed:', error);
+                window.location.href = '/login';
+            }
+        }
+
+        // Drag and Drop functionality
+        let draggedElement = null;
+        const appsGrid = document.getElementById('appsGrid');
+        const cards = document.querySelectorAll('.app-card');
+
+        cards.forEach(card => {
+            card.addEventListener('dragstart', handleDragStart);
+            card.addEventListener('dragend', handleDragEnd);
+            card.addEventListener('dragover', handleDragOver);
+            card.addEventListener('drop', handleDrop);
+            card.addEventListener('dragleave', handleDragLeave);
+        });
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', this.innerHTML);
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+            
+            // Remove all drag-over classes
+            cards.forEach(card => {
+                card.classList.remove('drag-over');
+            });
+
+            // Save new order to localStorage
+            saveAppOrder();
+        }
+
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            
+            e.dataTransfer.dropEffect = 'move';
+            
+            if (this !== draggedElement) {
+                this.classList.add('drag-over');
+            }
+            
+            return false;
+        }
+
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+
+            if (draggedElement !== this) {
+                // Get positions
+                const draggedIndex = Array.from(appsGrid.children).indexOf(draggedElement);
+                const targetIndex = Array.from(appsGrid.children).indexOf(this);
+
+                // Reorder
+                if (draggedIndex < targetIndex) {
+                    this.parentNode.insertBefore(draggedElement, this.nextSibling);
+                } else {
+                    this.parentNode.insertBefore(draggedElement, this);
+                }
+            }
+
+            this.classList.remove('drag-over');
+            return false;
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function saveAppOrder() {
+            const order = Array.from(appsGrid.children).map(card => card.dataset.appId);
+            localStorage.setItem('appOrder_{{ session.user_id }}', JSON.stringify(order));
+            console.log('App order saved:', order);
+        }
+
+        function loadAppOrder() {
+            const savedOrder = localStorage.getItem('appOrder_{{ session.user_id }}');
+            if (savedOrder) {
+                try {
+                    const order = JSON.parse(savedOrder);
+                    const cardsArray = Array.from(appsGrid.children);
+                    
+                    // Reorder cards based on saved order
+                    order.forEach((appId, index) => {
+                        const card = cardsArray.find(c => c.dataset.appId === appId);
+                        if (card) {
+                            appsGrid.appendChild(card);
+                        }
+                    });
+                    
+                    console.log('App order loaded:', order);
+                } catch (e) {
+                    console.error('Failed to load app order:', e);
+                }
+            }
+        }
+
+        // Load saved order on page load
+        loadAppOrder();
+    </script>
+</body>
+</html>

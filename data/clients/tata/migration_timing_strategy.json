@@ -1,0 +1,187 @@
+{
+  "client": "tata",
+  "migration_periods": {
+    "description": "Three distinct periods for TaTa Steel migration",
+    "normal": {
+      "name": "Normal Operations",
+      "masterdata_changes": "allowed",
+      "transactional_data": "allowed",
+      "description": "Business as usual - VDP master data and transactions flowing normally"
+    },
+    "staging": {
+      "name": "STAGING Period",
+      "masterdata_changes": "minimal_only",
+      "transactional_data": "allowed",
+      "description": "Minimize VDP master data changes to ensure stability - slow data pipelines execute here",
+      "etl_activities": "Prepare all slow data (Users, Products, Groups, Config, Questionnaires)",
+      "s4m_activities": "Review validation issues, apply decisions (skip/fix/import)"
+    },
+    "cutover": {
+      "name": "CUTOVER Period",
+      "masterdata_changes": "forbidden",
+      "transactional_data": "forbidden",
+      "description": "Complete VDP lockdown - fast data pipelines execute to capture final state",
+      "etl_activities": "Execute fast data pipelines (Equipment with current status, Stock with current levels)",
+      "critical_note": "TelloPort cannot update equipment status only - entire equipment must be reimported"
+    }
+  },
+  "pipelines": {
+    "users": {
+      "timing": "slow",
+      "period": "staging",
+      "description": "User master data - can be prepared during STAGING period",
+      "dependencies": [],
+      "freeze_required": false,
+      "estimated_duration": "5 minutes",
+      "source_files": ["Gebruikers_*.xlsx"],
+      "output": "Tello_In_Users.xlsx"
+    },
+    "products": {
+      "timing": "slow",
+      "period": "staging",
+      "description": "Product catalog - stable master data",
+      "dependencies": [],
+      "freeze_required": false,
+      "estimated_duration": "2 minutes",
+      "source_files": ["ProducteninTatasteelcatalogusfragment_*.xlsx"],
+      "output": "Tello_In_Products.xlsx"
+    },
+    "product_groups": {
+      "timing": "slow",
+      "period": "staging",
+      "description": "Product categories - stable master data",
+      "dependencies": [],
+      "freeze_required": false,
+      "estimated_duration": "1 minute",
+      "source_files": ["Eigenproductgroepen_*.xlsx"],
+      "output": "Tello_In_ProductGroups.xlsx"
+    },
+    "vending_config": {
+      "timing": "slow",
+      "period": "staging",
+      "description": "Vending machine configuration - stable master data",
+      "dependencies": ["products"],
+      "freeze_required": false,
+      "estimated_duration": "10 minutes",
+      "source_files": ["Mogelijkeunittypes_*.xlsx", "OctoParse_MachineBins_*.xlsx"],
+      "output": "Tello_In_Spot_Slot.xlsx"
+    },
+    "questionnaires": {
+      "timing": "slow",
+      "period": "staging",
+      "description": "Equipment questionnaires - stable master data",
+      "dependencies": [],
+      "freeze_required": false,
+      "estimated_duration": "2 minutes",
+      "source_files": ["Questionnaire_*.xlsx"],
+      "output": "Tello_In_Questionnaires.xlsx"
+    },
+    "equipment": {
+      "timing": "fast",
+      "period": "cutover",
+      "description": "Equipment with CURRENT status - transactional data captured during CUTOVER!",
+      "dependencies": ["products", "users"],
+      "freeze_required": true,
+      "estimated_duration": "15 minutes",
+      "critical_warning": "TelloPort cannot update status only - entire equipment must be reimported",
+      "source_files": ["Apparaten_*.xlsx"],
+      "output": "Tello_In_Equipment_FINAL.xlsx",
+      "notes": "Download fresh export from VDP during CUTOVER to capture current equipment status (this is transactional data!)"
+    },
+    "stock": {
+      "timing": "fast",
+      "period": "cutover",
+      "description": "Current stock levels - transactional data captured during CUTOVER!",
+      "dependencies": ["products", "vending_config"],
+      "freeze_required": true,
+      "estimated_duration": "10 minutes",
+      "source_files": ["Vendingvoorraadoverzicht_*.xlsx"],
+      "output": "Tello_In_Stock_FINAL.xlsx",
+      "notes": "Download fresh export from VDP during CUTOVER to capture current stock levels (this is transactional data!)"
+    }
+  },
+  "migration_sequence": [
+    {
+      "phase": "staging_period",
+      "description": "Minimize VDP master data changes - prepare slow data pipelines",
+      "masterdata_allowed": "minimal_only",
+      "transactions_allowed": true,
+      "pipelines": ["users", "products", "product_groups", "vending_config", "questionnaires"],
+      "actions": [
+        "Announce STAGING period - minimize VDP master data changes",
+        "Run slow data ETL pipelines",
+        "S4M reviews validation issues (duplicate badges, missing fields, etc.)",
+        "S4M applies decisions (skip/fix/import) via validation UI",
+        "Generate Tello_In_* files for slow data",
+        "Test import in TelloPort staging environment",
+        "Stage files for production import (DO NOT IMPORT YET)"
+      ]
+    },
+    {
+      "phase": "cutover_period",
+      "description": "Complete VDP lockdown - capture final transactional state",
+      "masterdata_allowed": false,
+      "transactions_allowed": false,
+      "pipelines": ["equipment", "stock"],
+      "actions": [
+        "Announce CUTOVER period - complete VDP lockdown (master + transactional)",
+        "Download fresh Apparaten_*.xlsx export (current equipment status)",
+        "Download fresh Vendingvoorraadoverzicht_*.xlsx export (current stock levels)",
+        "Run fast data pipelines (Equipment, Stock)",
+        "Validate Tello_In_Equipment_FINAL.xlsx and Tello_In_Stock_FINAL.xlsx",
+        "Import slow data to TelloPort production (pre-prepared during STAGING)",
+        "Import fast data to TelloPort production (just generated)",
+        "Verify data integrity in TelloPort",
+        "GO-LIVE - switch users from VDP to TelloPort"
+      ]
+    }
+  ],
+  "staging_period_checklist": [
+    "[ ] Announce STAGING period to VDP users - minimize master data changes",
+    "[ ] Run slow data pipelines (Users, Products, Groups, Config, Questionnaires)",
+    "[ ] S4M reviews data quality issues",
+    "[ ] S4M applies validation decisions (skip/fix/import)",
+    "[ ] Generate all Tello_In_* files for slow data",
+    "[ ] Test import in TelloPort staging environment",
+    "[ ] Communicate STAGING restrictions to VDP team"
+  ],
+  "cutover_period_checklist": [
+    "[ ] Announce CUTOVER period - complete VDP lockdown (master + transactional)",
+    "[ ] Download fresh Apparaten_*.xlsx export",
+    "[ ] Download fresh Vendingvoorraadoverzicht_*.xlsx export",
+    "[ ] Place in VDPFiles/tata/ folder",
+    "[ ] Run: python etl_studio.py --pipeline equipment --timing fast",
+    "[ ] Run: python etl_studio.py --pipeline stock --timing fast",
+    "[ ] Validate Tello_In_Equipment_FINAL.xlsx",
+    "[ ] Validate Tello_In_Stock_FINAL.xlsx",
+    "[ ] Import slow data to TelloPort production",
+    "[ ] Import Equipment to TelloPort production",
+    "[ ] Import Stock to TelloPort production",
+    "[ ] Verify all data in TelloPort",
+    "[ ] GO-LIVE"
+  ],
+  "import_sequence": {
+    "description": "Exact order of TelloPort imports during CUTOVER period",
+    "steps": [
+      "1. Import Products (pre-prepared during STAGING)",
+      "2. Import Product Groups (pre-prepared during STAGING)",
+      "3. Import Users (pre-prepared during STAGING)",
+      "4. Import Vending Config (pre-prepared during STAGING)",
+      "5. Import Questionnaires (pre-prepared during STAGING)",
+      "6. Import Equipment (fresh from CUTOVER period - with current status)",
+      "7. Import Stock (fresh from CUTOVER period - with current levels)",
+      "8. Verify data integrity",
+      "9. GO-LIVE"
+    ]
+  },
+  "rollback_plan": {
+    "description": "If issues occur during CUTOVER period",
+    "steps": [
+      "Keep backup of all pre-migration Tello_In_* files",
+      "Document any manual corrections applied during STAGING",
+      "Have VDP snapshot ready for rollback",
+      "Test all imports in TelloPort staging first",
+      "If critical issue: Abort go-live, unfreeze VDP, reschedule"
+    ]
+  }
+}

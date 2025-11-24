@@ -1,0 +1,85 @@
+{
+  "id": "7652bf16-df51-430f-bcec-4dca88fca035",
+  "name": "TaTa Steel VDP to TelloPort Migration",
+  "slug": "tata_vdp_telloport",
+  "client": "tata",
+  "description": "Multi-pipeline ETL for TaTa Steel: Users, Products, Equipment, Stock, Vending Config",
+  "source_system": "VDP",
+  "target_system": "TelloPort",
+  "created_at": "2025-11-23T17:57:55.405537",
+  "created_by": "Erwin",
+  "status": "active",
+  "pipelines": [
+    {
+      "name": "users",
+      "description": "User master data: Gebruikers → Tello_In_Users",
+      "timing": "staging",
+      "status": "draft",
+      "created_at": "2025-11-23T17:57:55.423317",
+      "template_file": "templates/users_template.json",
+      "mapping_file": "mappings/column_mapping_users.json"
+    },
+    {
+      "name": "products",
+      "description": "Product catalog: Catalogus → Tello_In_Products",
+      "timing": "staging",
+      "status": "draft",
+      "created_at": "2025-11-23T17:57:55.441592",
+      "template_file": "templates/products_template.json",
+      "mapping_file": "mappings/column_mapping_products.json"
+    },
+    {
+      "name": "product_groups",
+      "description": "Product categories: Productgroepen → Tello_In_ProductGroups",
+      "timing": "staging",
+      "status": "draft",
+      "created_at": "2025-11-23T17:57:55.456328",
+      "template_file": "templates/product_groups_template.json",
+      "mapping_file": "mappings/column_mapping_product_groups.json"
+    },
+    {
+      "name": "vending_config",
+      "description": "Vending machine configuration: Oude Tabel → Tello_In_Spot_Slot",
+      "timing": "staging",
+      "status": "draft",
+      "created_at": "2025-11-23T17:57:55.475639",
+      "template_file": "templates/vending_config_template.json",
+      "mapping_file": "mappings/column_mapping_vending_config.json"
+    },
+    {
+      "name": "questionnaires",
+      "description": "Equipment questionnaires",
+      "timing": "staging",
+      "status": "draft",
+      "created_at": "2025-11-23T17:57:55.491981",
+      "template_file": "templates/questionnaires_template.json",
+      "mapping_file": "mappings/column_mapping_questionnaires.json"
+    },
+    {
+      "name": "equipment",
+      "description": "Equipment with current status: Apparaten → Tello_In_Equipment",
+      "timing": "cutover",
+      "status": "draft",
+      "created_at": "2025-11-23T17:57:55.506124",
+      "template_file": "templates/equipment_template.json",
+      "mapping_file": "mappings/column_mapping_equipment.json"
+    },
+    {
+      "name": "stock",
+      "description": "Current stock levels: Voorraad → Tello_In_Stock",
+      "timing": "cutover",
+      "status": "draft",
+      "created_at": "2025-11-23T17:57:55.520232",
+      "template_file": "templates/stock_template.json",
+      "mapping_file": "mappings/column_mapping_stock.json"
+    }
+  ],
+  "folder_structure": {
+    "sources": "Uploaded source files (VDP exports, CSV, etc)",
+    "targets": "Target schema templates",
+    "templates": "ETL pipeline templates (JSON)",
+    "mappings": "Column mappings and business logic (JSON)",
+    "outputs": "Generated output files (Tello_In_*)",
+    "validations": "Data quality validation sessions"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "scan_date": "2025-11-23T16:45:40.276200",
+  "files": [
+    {
+      "filename": "Apparaten_23-11-2025-163630.xlsx",
+      "type": "excel",
+      "size_mb": 0.45819759368896484,
+      "modified": "2025-11-23T16:44:26.586848",
+      "sheets": [
+        {
+          "name": "Worksheet",
+          "columns": [
+            "Serienummer",
+            "Huidige status",
+            "Onderhoud nodig",
+            "Einde levensduur",
+            "Gelinkte tags",
+            "Gekoppelde eigenschappen",
+            "Certificaten",
+            "Product",
+            "Vorm",
+            "Productnummer klant",
+            "Apparaat groep",
+            "Eigenaar",
+            "Uitlener",
+            "Tijdsspanne",
+            "Overgang groep",
+            "Aangemaakt op"
+          ],
+          "column_count": 16,
+          "sample_row_count": 5
+        }
+      ],
+      "sheet_count": 1,
+      "total_rows_first_sheet": 7296
+    },
+    {
+      "filename": "Eigenproductgroepen_23-11-2025-163559.xlsx",
+      "type": "excel",
+      "size_mb": 0.0066394805908203125,
+      "modified": "2025-11-23T16:44:18.785153",
+      "sheets": [
+        {
+          "name": "Worksheet",
+          "columns": [
+            "Omschrijving",
+            "Aantal gelinkte producten",
+            "Aantal gelinkte productwaarden van vending apparaat"
+          ],
+          "column_count": 3,
+          "sample_row_count": 5
+        }
+      ],
+      "sheet_count": 1,
+      "total_rows_first_sheet": 19
+    },
+    {
+      "filename": "Mogelijkeunittypes_23-11-2025-164101.xlsx",
+      "type": "excel",
+      "size_mb": 0.007630348205566406,
+      "modified": "2025-11-23T16:44:37.739787",
+      "sheets": [
+        {
+          "name": "Worksheet",
+          "columns": [
+            "Omschrijving",
+            "Type",
+            "Rijen",
+            "Kolommen"
+          ],
+          "column_count": 4,
+          "sample_row_count": 5
+        }
+      ],
+      "sheet_count": 1,
+      "total_rows_first_sheet": 53
+    },
+    {
+      "filename": "ProducteninTatasteelcatalogusfragment_23-11-2025-163510.xlsx",
+      "type": "excel",
+      "size_mb": 0.0274810791015625,
+      "modified": "2025-11-23T16:44:12.082908",
+      "sheets": [
+        {
+          "name": "Worksheet",
+          "columns": [
+            "Naam",
+            "Maat",
+            "Kleur",
+            "Nummer",
+            "Productnummer klant",
+            "Productgroep",
+            "Vragenlijst"
+          ],
+          "column_count": 7,
+          "sample_row_count": 5
+        }
+      ],
+      "sheet_count": 1,
+      "total_rows_first_sheet": 536
+    },
+    {
+      "filename": "Vendingvoorraadoverzicht_23-11-2025-163720.xlsx",
+      "type": "excel",
+      "size_mb": 0.10513973236083984,
+      "modified": "2025-11-23T16:44:31.965638",
+      "sheets": [
+        {
+          "name": "Worksheet",
+          "columns": [
+            "Vending Machine",
+            "Type",
+            "Productnummer klant",
+            "Naam",
+            "Eigenaar",
+            "Apparatuurstatus",
+            "Maat",
+            "Kleur",
+            "Productgroep",
+            "Aantal",
+            "Hangende reserveringen",
+            "Gereserveerd voor",
+            "Gereserveerd door",
+            "Request origin",
+            "Apparaat groep"
+          ],
+          "column_count": 15,
+          "sample_row_count": 5
+        }
+      ],
+      "sheet_count": 1,
+      "total_rows_first_sheet": 1957
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project.name }} - ETL Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: {{ theme.colors.primary }};
+            --secondary: {{ theme.colors.secondary }};
+            --success: {{ theme.colors.success }};
+            --background: {{ theme.colors.background }};
+            --surface: {{ theme.colors.surface }};
+            --text: {{ theme.colors.text }};
+            --text-secondary: {{ theme.colors.text_secondary }};
+            --border: #e2e8f0;
+            --radius: 8px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+        
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+        }
+        
+        .back-link:hover {
+            background: var(--background);
+            color: var(--primary);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .files-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .files-table th {
+            text-align: left;
+            padding: 12px;
+            background: var(--background);
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .files-table td {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .files-table tr:hover {
+            background: var(--background);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <span style="font-size: 24px;">⚡</span>
+            {{ project.name }}
+        </div>
+        <a href="/etl" class="back-link">← Back to Projects</a>
+    </nav>
+
+    <div class="container">
+        <div class="grid">
+            <!-- Upload -->
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">📤 Quick Upload</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <div style="font-size: 18px; margin-bottom: 8px;">Drag & drop Excel/CSV files here</div>
+                    <div style="color: var(--text-secondary); font-size: 14px;">or click to browse (multiple files allowed)</div>
+                    <input type="file" id="fileInput" class="file-input" accept=".xlsx,.xls,.csv" multiple>
+                </div>
+                <div id="uploadProgress" style="margin-top: 16px; display: none;">
+                    <div style="font-size: 14px; margin-bottom: 8px;">Uploading <span id="currentFile">0</span> of <span id="totalFiles">0</span></div>
+                    <div style="background: var(--border); height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div id="progressBar" style="background: var(--primary); height: 100%; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Files -->
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">📂 Recent Files</h2>
+                {% if files %}
+                <table class="files-table">
+                    <thead>
+                        <tr>
+                            <th>Filename</th>
+                            <th>Uploaded</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for file in files %}
+                        <tr>
+                            <td>{{ file.original_filename }}</td>
+                            <td style="color: var(--text-secondary); font-size: 13px;">{{ file.uploaded_at }}</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm" onclick="analyzeFile('{{ file.id }}')">
+                                    Analyze
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div style="text-align: center; padding: 32px; color: var(--text-secondary);">
+                    No files uploaded yet
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const projectId = '{{ project.id }}';
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const progressBar = document.getElementById('progressBar');
+        const currentFileSpan = document.getElementById('currentFile');
+        const totalFilesSpan = document.getElementById('totalFiles');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFiles(Array.from(e.target.files)));
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--primary)';
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '';
+            handleFiles(Array.from(e.dataTransfer.files));
+        });
+
+        async function handleFiles(files) {
+            if (!files || files.length === 0) return;
+
+            // Filter valid files
+            const validFiles = files.filter(f => {
+                const ext = f.name.split('.').pop().toLowerCase();
+                return ['xlsx', 'xls', 'csv'].includes(ext);
+            });
+
+            if (validFiles.length === 0) {
+                alert('No valid Excel/CSV files selected');
+                return;
+            }
+
+            // Show progress
+            uploadProgress.style.display = 'block';
+            totalFilesSpan.textContent = validFiles.length;
+
+            let successCount = 0;
+            let failCount = 0;
+
+            for (let i = 0; i < validFiles.length; i++) {
+                currentFileSpan.textContent = i + 1;
+                progressBar.style.width = ((i + 1) / validFiles.length * 100) + '%';
+
+                const formData = new FormData();
+                formData.append('file', validFiles[i]);
+                formData.append('project_id', projectId);
+
+                try {
+                    const res = await fetch('/api/etl/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await res.json();
+                    
+                    if (res.ok) {
+                        successCount++;
+                    } else {
+                        failCount++;
+                        console.error(`Failed to upload ${validFiles[i].name}:`, data.error);
+                    }
+                } catch (err) {
+                    failCount++;
+                    console.error(`Upload error for ${validFiles[i].name}:`, err);
+                }
+            }
+
+            // Show result
+            uploadProgress.style.display = 'none';
+            
+            if (failCount === 0) {
+                alert(`✅ ${successCount} file(s) uploaded successfully!`);
+            } else {
+                alert(`Uploaded ${successCount} file(s), ${failCount} failed. Check console for details.`);
+            }
+
+            location.reload();
+        }
+
+        function analyzeFile(fileId) {
+            window.location.href = `/etl/project/{{ project.id }}/file/${fileId}/analyze`;
+        }
+    </script>
+</body>
+</html>

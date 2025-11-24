@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - ETL Studio{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+    <h1>⚙️ Platform Settings</h1>
+    <p>Pas het uiterlijk en gedrag van ETL Studio aan.</p>
+    
+    <!-- Theme Presets -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">🎨 Theme Presets</h3>
+        </div>
+        <div class="grid grid-3">
+            <button class="theme-preset-btn" onclick="applyPreset('light')">
+                <div class="preset-preview preset-light"></div>
+                <span>Light Mode</span>
+            </button>
+            <button class="theme-preset-btn" onclick="applyPreset('dark')">
+                <div class="preset-preview preset-dark"></div>
+                <span>Dark Mode</span>
+            </button>
+            <button class="theme-preset-btn" onclick="applyPreset('tata')">
+                <div class="preset-preview preset-tata"></div>
+                <span>TaTa Steel</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Color Customization -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">🎨 Kleuren Aanpassen</h3>
+            <button class="btn btn-success" onclick="saveTheme()">💾 Opslaan</button>
+        </div>
+        
+        <div class="color-grid">
+            <div class="color-item">
+                <label class="form-label">Primary Color</label>
+                <input type="color" id="color-primary" class="color-picker" value="{{ theme.colors.primary }}">
+                <span class="color-value">{{ theme.colors.primary }}</span>
+            </div>
+            
+            <div class="color-item">
+                <label class="form-label">Secondary Color</label>
+                <input type="color" id="color-secondary" class="color-picker" value="{{ theme.colors.secondary }}">
+                <span class="color-value">{{ theme.colors.secondary }}</span>
+            </div>
+            
+            <div class="color-item">
+                <label class="form-label">Success Color</label>
+                <input type="color" id="color-success" class="color-picker" value="{{ theme.colors.success }}">
+                <span class="color-value">{{ theme.colors.success }}</span>
+            </div>
+            
+            <div class="color-item">
+                <label class="form-label">Warning Color</label>
+                <input type="color" id="color-warning" class="color-picker" value="{{ theme.colors.warning }}">
+                <span class="color-value">{{ theme.colors.warning }}</span>
+            </div>
+            
+            <div class="color-item">
+                <label class="form-label">Danger Color</label>
+                <input type="color" id="color-danger" class="color-picker" value="{{ theme.colors.danger }}">
+                <span class="color-value">{{ theme.colors.danger }}</span>
+            </div>
+            
+            <div class="color-item">
+                <label class="form-label">Background</label>
+                <input type="color" id="color-background" class="color-picker" value="{{ theme.colors.background }}">
+                <span class="color-value">{{ theme.colors.background }}</span>
+            </div>
+        </div>
+        
+        <!-- Live Preview -->
+        <div class="preview-section mt-2">
+            <h4>Live Preview</h4>
+            <div class="preview-buttons">
+                <button class="btn btn-primary">Primary Button</button>
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-success">Success Button</button>
+                <button class="btn btn-danger">Danger Button</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Font & Spacing -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📐 Typografie & Spacing</h3>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Font Size (Base)</label>
+            <input type="range" id="font-size" min="12" max="18" value="14" class="form-input">
+            <span id="font-size-value">14px</span>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Spacing Unit</label>
+            <input type="range" id="spacing-unit" min="4" max="16" value="8" class="form-input">
+            <span id="spacing-value">8px</span>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Border Radius</label>
+            <input type="range" id="border-radius" min="0" max="20" value="8" class="form-input">
+            <span id="border-radius-value">8px</span>
+        </div>
+    </div>
+</div>
+
+<style>
+.settings-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.theme-preset-btn {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.theme-preset-btn:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.preset-preview {
+    width: 100px;
+    height: 60px;
+    border-radius: var(--border-radius);
+    display: flex;
+    gap: 4px;
+}
+
+.preset-light {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #10b981 100%);
+}
+
+.preset-dark {
+    background: linear-gradient(135deg, #1f2937 0%, #3b82f6 50%, #8b5cf6 100%);
+}
+
+.preset-tata {
+    background: linear-gradient(135deg, #003d7a 0%, #ff6600 100%);
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.color-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.color-value {
+    font-family: monospace;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.preview-section {
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border-color);
+}
+
+.preview-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+</style>
+
+<script>
+// Live color preview
+document.querySelectorAll('.color-picker').forEach(input => {
+    input.addEventListener('input', (e) => {
+        const colorName = e.target.id;
+        const value = e.target.value;
+        
+        // Update CSS variable
+        document.documentElement.style.setProperty(`--${colorName}`, value);
+        
+        // Update display value
+        e.target.nextElementSibling.textContent = value;
+    });
+});
+
+// Font size slider
+document.getElementById('font-size').addEventListener('input', (e) => {
+    const value = e.target.value + 'px';
+    document.documentElement.style.setProperty('--font-size-base', value);
+    document.getElementById('font-size-value').textContent = value;
+});
+
+// Spacing slider
+document.getElementById('spacing-unit').addEventListener('input', (e) => {
+    const value = e.target.value + 'px';
+    document.documentElement.style.setProperty('--spacing-unit', value);
+    document.getElementById('spacing-value').textContent = value;
+});
+
+// Border radius slider
+document.getElementById('border-radius').addEventListener('input', (e) => {
+    const value = e.target.value + 'px';
+    document.documentElement.style.setProperty('--border-radius', value);
+    document.getElementById('border-radius-value').textContent = value;
+});
+
+// Apply preset
+async function applyPreset(presetName) {
+    const response = await fetch('/api/theme/presets');
+    const presets = await response.json();
+    const preset = presets[presetName];
+    
+    // Update colors
+    Object.entries(preset.colors).forEach(([key, value]) => {
+        const input = document.getElementById(`color-${key}`);
+        if (input) {
+            input.value = value;
+            document.documentElement.style.setProperty(`--color-${key}`, value);
+            input.nextElementSibling.textContent = value;
+        }
+    });
+    
+    showToast(`${preset.name} toegepast!`, 'success');
+}
+
+// Save theme
+async function saveTheme() {
+    const theme = {
+        name: "Custom Theme",
+        colors: {
+            primary: document.getElementById('color-primary').value,
+            secondary: document.getElementById('color-secondary').value,
+            success: document.getElementById('color-success').value,
+            warning: document.getElementById('color-warning').value,
+            danger: document.getElementById('color-danger').value,
+            background: document.getElementById('color-background').value,
+            surface: document.getComputedStyle(document.documentElement).getPropertyValue('--color-surface').trim(),
+            text: document.getComputedStyle(document.documentElement).getPropertyValue('--color-text').trim(),
+            text_secondary: document.getComputedStyle(document.documentElement).getPropertyValue('--color-text-secondary').trim()
+        },
+        fonts: {
+            family: document.getComputedStyle(document.documentElement).getPropertyValue('--font-family').trim(),
+            size_base: document.getElementById('font-size').value + 'px',
+            size_heading: "24px"
+        },
+        spacing: {
+            unit: document.getElementById('spacing-unit').value + 'px',
+            border_radius: document.getElementById('border-radius').value + 'px'
+        },
+        mode: "light"
+    };
+    
+    const response = await fetch('/api/theme', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(theme)
+    });
+    
+    if (response.ok) {
+        showToast('Theme opgeslagen! ✅', 'success');
+    } else {
+        showToast('Fout bij opslaan ❌', 'error');
+    }
+}
+</script>
+{% endblock %}

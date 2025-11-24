@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETL Studio - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: {{ theme.colors.primary }};
+            --secondary: {{ theme.colors.secondary }};
+            --success: {{ theme.colors.success }};
+            --warning: {{ theme.colors.warning }};
+            --danger: {{ theme.colors.danger }};
+            --background: {{ theme.colors.background }};
+            --surface: {{ theme.colors.surface }};
+            --text: {{ theme.colors.text }};
+            --text-secondary: {{ theme.colors.text_secondary }};
+            --border: #e2e8f0;
+            --radius: 8px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .back-link:hover {
+            color: var(--primary);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        
+        .page-header {
+            margin-bottom: 32px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .project-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        
+        .project-icon {
+            font-size: 32px;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius);
+        }
+        
+        .project-info {
+            flex: 1;
+        }
+        
+        .project-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .project-meta {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius);
+            background: var(--background);
+        }
+        
+        .activity-icon {
+            font-size: 20px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .activity-icon.success {
+            background: #d1fae5;
+        }
+        
+        .activity-icon.upload {
+            background: #fef3c7;
+        }
+        
+        .activity-icon.settings {
+            background: #e0e7ff;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        
+        .activity-detail {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: var(--background);
+            padding: 16px;
+            border-radius: var(--radius);
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <span style="font-size: 24px;">⚡</span>
+            ETL Studio
+        </div>
+        <div class="user-info">
+            <a href="/" class="back-link">← Dashboard</a>
+            <div>{{ user.first_name }} {{ user.last_name }}</div>
+            <span class="status-badge status-active">{{ user.role.replace('_', ' ').upper() }}</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>📊 ETL Studio</h1>
+            <p class="subtitle">Data Pipeline & Transformation Platform</p>
+        </div>
+
+        <div class="grid">
+            <!-- Projects -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        📁 Your Projects
+                    </div>
+                    <button class="btn btn-primary" onclick="createProject()">+ New Project</button>
+                </div>
+
+                {% if projects %}
+                <div class="projects-list">
+                    {% for project in projects %}
+                    <div class="project-card" onclick="openProject('{{ project.id }}')">
+                        <div class="project-icon">🎯</div>
+                        <div class="project-info">
+                            <div class="project-name">{{ project.name }}</div>
+                            <div class="project-meta">{{ project.description }}</div>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <span>📊</span>
+                                    <span>{{ project.stats.files }} files</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>⚙️</span>
+                                    <span>{{ project.stats.jobs }} jobs</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>📈</span>
+                                    <span>{{ project.stats.records }} records</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="status-badge status-active">ACTIVE</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📁</div>
+                    <div>No projects yet</div>
+                    <p style="font-size: 14px; margin-top: 8px;">Create your first ETL project to get started</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        📊 Recent Activity
+                    </div>
+                </div>
+
+                {% if activities %}
+                <div class="activity-list">
+                    {% for activity in activities %}
+                    <div class="activity-item">
+                        <div class="activity-icon {{ activity.type }}">
+                            {{ activity.icon }}
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">{{ activity.title }}</div>
+                            <div class="activity-detail">{{ activity.detail }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state" style="padding: 24px;">
+                    <div>No recent activity</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    📈 Statistics
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Records Processed</div>
+                    <div class="stat-value">{{ stats.total_records|default(0)|int }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Files Uploaded</div>
+                    <div class="stat-value">{{ stats.total_files|default(0)|int }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Jobs Completed</div>
+                    <div class="stat-value">{{ stats.completed_jobs|default(0)|int }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Success Rate</div>
+                    <div class="stat-value">{{ stats.success_rate|default(0)|int }}%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openProject(projectId) {
+            window.location.href = `/etl/project/${projectId}`;
+        }
+
+        function createProject() {
+            const name = prompt('Project name:');
+            if (!name) return;
+
+            const description = prompt('Description (optional):') || '';
+
+            fetch('/api/etl/projects', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, description })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.id) {
+                    window.location.href = `/etl/project/${data.id}`;
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to create project'));
+                }
+            })
+            .catch(err => alert('Error: ' + err.message));
+        }
+    </script>
+</body>
+</html>
